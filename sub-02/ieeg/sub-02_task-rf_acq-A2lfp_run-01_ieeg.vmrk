@@ -1,0 +1,9 @@
+Brain Vision Data Exchange Marker File, Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-02_task-rf_acq-A2lfp_run-01_ieeg.eeg
+
+[Marker Infos]
+Mk1=New Segment,,1,1,0
+Mk2=Comment,NSx data packet 1: timestamp 692916 (23.097200 s since time origin)\1 588648 samples,1,1,0

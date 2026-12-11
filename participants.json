@@ -1,0 +1,17 @@
+{
+  "age": {
+    "Description": "not released"
+  },
+  "sex": {
+    "Description": "not released"
+  },
+  "group": {
+    "Description": "neurosurgical (epilepsy) patients implanted with Utah arrays; the release does not state the diagnosis explicitly beyond 'patients'"
+  },
+  "arrays": {
+    "Description": "Utah array label(s) of the release file names assigned to this participant, and how the assignment was made (recording time origins in the NSx headers)"
+  },
+  "same_participant_as": {
+    "Description": "Other subject label in this dataset for the same person: arrays A1 and A2 were implanted in one patient (article doi:10.1038/s41598-026-43946-2; data check in README 'Known issues')"
+  }
+}
