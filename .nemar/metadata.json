@@ -1,0 +1,80 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Michaël Vanhoyland": {
+      "orcid": "0000-0002-4878-4540"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.30311629.v1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.30337921.v1",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm001497",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm001497",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1038/s41598-026-43946-2",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "10.70 GB (23 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".tsv",
+    ".vhdr",
+    ".vmrk"
+  ],
+  "description": "Intracortical recordings from two Utah microelectrode arrays implanted in the human lateral occipital complex (LOC), acquired to study single-neuron invariance to stimulus position and size. The dataset includes receptive field mapping, position invariance and size invariance tasks. Data are provided as BIDS iEEG with broadband (30 kS/s) and LFP (1 kS/s) streams converted losslessly from Blackrock NSx files, plus spike events and sorted units in sourcedata.",
+  "methods_description": "Blackrock Utah array recordings (30 kHz broadband .ns6, 1 kHz LFP .ns2, NEV spike events, Plexon-sorted single units) were repackaged losslessly into BrainVision INT_16 format. Recording days were set to 01 for privacy. Tasks covered receptive field mapping, position and size invariance.",
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "Utah array"
+    },
+    {
+      "term": "lateral occipital complex"
+    },
+    {
+      "term": "single-neuron recording"
+    },
+    {
+      "term": "position invariance"
+    },
+    {
+      "term": "size invariance"
+    },
+    {
+      "term": "receptive field mapping"
+    }
+  ],
+  "source_hash": "8170b833b54620561dcb785a42c6ef1b65e9531d53ad1becd258959b671ea3b7"
+}
