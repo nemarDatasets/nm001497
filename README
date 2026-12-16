@@ -52,7 +52,6 @@ All arrays are in the lateral occipital complex (release title/description). No 
 ## Conversion and files not bundled in this release
 
 - Converted to BIDS iEEG (`DatasetType`: `raw`) from 8 Blackrock `.ns2` (1000 Hz LFP) and 3 Blackrock `.ns6` (30000 Hz broadband) files across `doi:10.6084/m9.figshare.30311629.v1` and `doi:10.6084/m9.figshare.30337921.v1` into lossless BrainVision `INT_16` using `o5c_B_conv_nsx.py` (with empty leading NSx data packets skipped on the four `.ns2` runs from figshare 30311629, and recording dates in headers and `scans.tsv` having the day set to `01`).
-- No `sourcedata/` or `code/` directory is bundled in this release. The original upstream Blackrock `.ns2`/`.ns6` files, auxiliary `.nev` (spike threshold crossings), `.ccf` (Cerebus configuration), `.log` (task logs), `.nex5` (Plexon sorted units), `.mat` (aligned data streams), and `sbin` behaviour folders remain available from the source figshare records cited in `SourceDatasets`, and conversion scripts are not included in this deposit.
 - Automated quality-control summaries are provided under `derivatives/neuralreport/`.
 
 ## Citation and contact
