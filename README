@@ -2,108 +2,64 @@
 
 ## What this dataset is
 
-BIDS (raw) iEEG dataset: Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level. This deposit contains 2 participant(s); 11 iEEG recording(s); task(s): position, rf, size. Source record: https://figshare.com/articles/dataset/30311629.
-Intracortical recordings with Utah microelectrode arrays implanted in the human lateral occipital complex (LOC), released
-on figshare by Michaël Vanhoyland as "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level" (doi:10.6084/m9.figshare.30311629.v1, CC BY 4.0). Release description: "Single-neuron recordings from 2 arrays in human lateral occipital complex  Data includes receptive field mapping (A1 and A2), positional invariance (A1 and A2) and size invariance (A2).  ns6 contains raw data samples at 30 kHz, nev contains spike-events that passed the multi-unit threshold, ns2 contains LFP sampled at 1000 Hz and Nex5 contains spikesorted single-units (Plexon), mat contains all aligned data streams."
+BIDS (`raw`) iEEG dataset of intracortical recordings with two Utah microelectrode arrays (A1 and A2) implanted in the human lateral occipital complex (LOC), released on figshare by Michaël Vanhoyland as "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level" (`doi:10.6084/m9.figshare.30311629.v1` and receptive-field subset `doi:10.6084/m9.figshare.30337921.v1`, CC BY 4.0).
 
-## Content (7 recordings, 1.41 h, 2 subject labels, 1 participant: see Known issues)
-Each Blackrock NSx file is repackaged as one BrainVision recording (`INT_16`, value = count x resolution from the NSx extended
-header, so every sample is the original A/D count; `acq-<array>lfp` = 1 kS/s `.ns2` LFP stream, `acq-<array>raw` = 30 kS/s
-`.ns6` broadband stream). Channel names are the NSx labels prefixed by the array (`A1chan1..96`, `A2elec1..96`, `A3elec1..96`: the 96 array
-electrodes, typed SEEG because BIDS has no type for penetrating microelectrodes; `A?ainp2..4`: analog inputs, ADC, mV). Files with more than one NSx data packet (pause in
-the acquisition) are written back to back with a `New Segment` marker and a `Comment` marker giving each packet's NSx
-timestamp; no padding is inserted.
-  - `sub-01_task-position_acq-A1lfp`: files/A1_Position.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 26.4 min, 1 data packet(s)
-  - `sub-02_task-position_acq-A2lfp_run-01`: files/A2_Position_PART1.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 10.8 min, 1 data packet(s)
-  - `sub-02_task-position_acq-A2raw_run-01`: files/A2_Position_PART1.ns6 (raw, NSx 2.3), 99 ch, 30000 Hz, 10.8 min, 1 data packet(s)
-  - `sub-02_task-position_acq-A2lfp_run-02`: files/A2_Position_PART2.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 9.9 min, 2 data packet(s)
-  - `sub-02_task-position_acq-A2raw_run-02`: files/A2_Position_PART2.ns6 (raw, NSx 2.3), 99 ch, 30000 Hz, 9.9 min, 1 data packet(s)
-  - `sub-02_task-size_acq-A2lfp`: files/A2_Size.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 8.4 min, 1 data packet(s)
-  - `sub-02_task-size_acq-A2raw`: files/A2_Size.ns6 (raw, NSx 2.3), 99 ch, 30000 Hz, 8.3 min, 1 data packet(s)
-
-Participants are defined from the array labels and the NSx time origins: sub-01 = array A1; sub-02 = array A2 (recorded February 2022).
-The release does not state the number of patients or any demographics. The array labels (A1, A2, A3) also occur in the
-overlapping but unconfirmed (counted separately). Within this dataset, see Known issues.
-
-## Localisation
-All arrays are in the lateral occipital complex (release title/description). No coordinates are released;
-`electrodes.tsv` lists the array electrodes with n/a coordinates and the array as `group`.
-
-Spike-event files `.nev` (threshold crossings, with waveforms), Cerebus configuration `.ccf`, task logs `.log`, and for the
-invariance release the Plexon `.nex5` sorted units, the `.mat` aligned data streams and the behaviour/analog `sbin` folders,
-copied byte for byte except that the recording DAY is set to 01 (NEV time-origin field; date strings in the text logs and
-CCF), following the redistribution's privacy rule (dates keep year and month). `code/conversion_report.json` lists every
-copied file with its source checksum and the number of date strings changed. The task logs come from the lab's experiment
-software ("nx3k"); trial events were not parsed into events.tsv (the log format is undocumented).
-
-## Provenance
-Converted by the ieeg-nemar-20261005 campaign (lane o5c-B) with `code/o5c_B_conv_nsx.py`; round-trip checks (MNE
-read-back vs NSx counts) are in `code/conversion_report.json`.
-
-## Correction (2026-10-14): LFP recordings re-converted
-Four `.ns2` LFP recordings of the first release (sub-01 position A1, sub-02 position A2 run-01/run-02, sub-02 size A2)
-were read 9 bytes off: the source files start (or continue) a data segment with an empty NSx data packet, which the
-original reader took as "length unknown, read to the end of the file", so packet-header bytes were copied in as
-samples. They were re-converted with the fixed reader (`code/o5c_B_conv_nsx.py`, empty packets skipped; same fix as
-pull request #1 of this repository). Every sample is again the original A/D count; checked per file with a signal
-sanity test (per-channel std, lag-1 autocorrelation, neighbour correlation) in addition to the payload round trip.
-
-## Receptive-field mapping runs (added October 2026 from figshare 30337921)
-The same author's later release "Data from Human lateral occipital complex is invariant for position and size
-transformations at the single-neuron level" (doi:10.6084/m9.figshare.30337921.v1, CC BY 4.0) contains 43 files: 23 are
-byte-identical (md5) to files of figshare 30311629 already in this dataset, and 20 are new receptive-field (RF) mapping files
-of arrays A1 and A2. They are added here, converted exactly like the other recordings (lossless BrainVision INT_16 of the `.ns2`
-1 kS/s LFP streams; no `.ns6` raw streams are in that release):
-  - `sub-01_task-rf_acq-A1lfp_run-01`: A1_RF_PART1.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 10.2 min, 2 data packet(s)
-  - `sub-01_task-rf_acq-A1lfp_run-02`: A1_RF_PART2.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 10.2 min, 2 data packet(s)
-  - `sub-02_task-rf_acq-A2lfp_run-01`: A2_RF_PART1.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 9.8 min, 1 data packet(s)
-  - `sub-02_task-rf_acq-A2lfp_run-02`: A2_RF_PART2.ns2 (1 kS/s, NSx 2.3), 99 ch, 1000 Hz, 10.2 min, 2 data packet(s)
-`task-rf` = receptive-field mapping; run-01/run-02 = the release's PART1/PART2. Their NEV/CCF/log/nex5/mat files are in
-other bytes identical); `code/rf478_build_report.json` lists source checksums and round-trip checks
-(`code/dep1024b_rf478_build.py`). Added 0.675 h of LFP.
-
-The three `acq-A2raw` recordings (`.ns6`, 30 kS/s) were not affected by that problem (checked Oct 2026): each `.ns6` file has
-one data packet whose declared length ends exactly at the end of the file (no empty packet), and each `.eeg` equals the NSx
-data bytes after the 9-byte packet header byte for byte (sha256 equal to the annex key for all three).
-
-## Correction (October 2026): recording days in the task logs
-`yyyymmdd` (data folder and file names written into the logs), which the first date scrub did not match. In those text
-files every such date now has its day set to 01, like all other dates of this dataset (`code/dep1024b_datescrub.py`).
-
-## Known issues
-- sub-01 and sub-02 are one participant. The article states that the two arrays were "implanted in distinct LO
-  subregions of a single patient" (Vanhoyland, Janssen & Theys 2026, Sci Rep 16:13222, doi:10.1038/s41598-026-43946-2;
-  its data availability statement cites figshare 30337921). The data agree: the A1 and A2 `task-rf` recordings were
-  acquired at the same time (2121 rising edges of analog input 2 coincide within 1.01 ms after fitting a clock offset and
-  byte-identical, and the per-electrode amplitude profile of each `task-rf` recording matches the position and size
-  recordings of its own array (Spearman rho 0.78-0.86) and not those of the other array (rho <= 0.00). The subject labels
-  are kept as released; count sub-01 and sub-02 as one participant when pooling (participants.tsv
-  `same_participant_as`). Receipt: `code/receipts/2026-10-29_one-participant-two-arrays.md`.
-- The two `task-rf` runs of each array hold one recording session, not two (checked Oct 2026 on the files of this dataset):
-  `sub-01_task-rf_acq-A1lfp_run-02` equals `run-01` sample for sample from the first sample on, except 8-84 samples per
-  electrode in the first 3.3 s (run-01 is 0.7 s longer); `sub-02_task-rf_acq-A2lfp_run-01` is the same signal as `run-02`
-  from 21.04 s of `run-02` on (electrode-mean correlation 0.995, every electrode >= 0.994; the samples are not bit-identical).
-  So the receptive-field mapping adds about 10 min of distinct data per array, not 20; use one run per array (e.g.
-  A1 run-01, A2 run-02) and do not count both runs in recording time or trial numbers. The release files (PART1/PART2) are
-  kept as released.
-
-## Citation and contact
-
-Michaël Vanhoyland. "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level". https://doi.org/10.6084/m9.figshare.30311629.v1 and https://doi.org/10.6084/m9.figshare.30337921.v1 (receptive-field subset). This deposit is a preserving BIDS structure BIDS conversion of those two releases.
-
-## Licence and ethics status (2026-12-04)
-
-- Licence recorded for this deposit: CC-BY-4.0 (matching the CC-BY-4.0 licence stated by Figshare 30311629 v1 and 30337921 v1).
-- Ethics approvals recorded in dataset_description.json: Collected under the source study's approval; the figshare record does not state the committee (see the article associated with the record).
+Source release description: "Single-neuron recordings from 2 arrays in human lateral occipital complex. Data includes receptive field mapping (A1 and A2), positional invariance (A1 and A2) and size invariance (A2). ns6 contains raw data samples at 30 kHz, nev contains spike-events that passed the multi-unit threshold, ns2 contains LFP sampled at 1000 Hz and Nex5 contains spikesorted single-units (Plexon), mat contains all aligned data streams."
 
 ## At a glance
 
-- 2 participant(s); task(s): position, rf, size (conversion is preserving BIDS structure; details in Conversion below).
+- **Subjects / participants**: 2 BIDS subject folders (`sub-01`, `sub-02`, representing arrays A1 and A2 implanted in a single patient; see Known issues and `participants.tsv` `same_participant_as`), no sessions (`ses-*` folders are not used).
+- **Modality & format**: iEEG (`ieeg/`), 11 BrainVision recordings (`.vhdr`/`.vmrk`/`.eeg`, `INT_16`), total duration 2.085 h (125.1 min).
+- **Sampling rates**: 1000 Hz for 8 LFP recordings (`acq-A1lfp`, `acq-A2lfp`, converted from Blackrock `.ns2`) and 30000 Hz for 3 broadband recordings (`acq-A2raw`, converted from Blackrock `.ns6`).
+- **Channels**: 99 channels per recording (96 `SEEG` Utah-array electrodes + 3 `ADC` analog input channels): `A1elec1..96` and `A1ainp2..4` for `sub-01`; `A2elec1..96` and `A2ainp2..4` for `sub-02`.
+- **Tasks**: 3 task labels — `position` (5 recordings), `rf` (4 recordings), and `size` (2 recordings).
 
-## Conversion
+## Content (11 recordings, 2.085 h, 2 subject labels / 1 participant)
 
-Converted to BIDS iEEG (`DatasetType`: `raw`) using `o5c_B_conv_nsx.py` from Blackrock `.ns2` (1 kS/s LFP) and `.ns6` (30 kS/s broadband) files across `doi:10.6084/m9.figshare.30311629.v1` and the receptive-field subset `doi:10.6084/m9.figshare.30337921.v1` into lossless BrainVision `INT_16`.
+Each Blackrock NSx file is repackaged as one BrainVision recording (`INT_16`, value = count × resolution from the NSx extended header, so every sample is the original A/D count; `acq-<array>lfp` = 1 kS/s `.ns2` LFP stream, `acq-<array>raw` = 30 kS/s `.ns6` broadband stream). Channel names are the NSx labels prefixed by the array (`A1elec1..96` and `A2elec1..96`: the 96 array electrodes, typed `SEEG` because BIDS has no type for penetrating microelectrodes; `A1ainp2..4` and `A2ainp2..4`: 3 analog inputs, typed `ADC`, in mV). Files with more than one NSx data packet (pause in acquisition) are written back to back with a `New Segment` marker and a `Comment` marker giving each packet's NSx timestamp; no padding is inserted.
 
-## Source files not included in this release
+### Position and size invariance runs (7 recordings, 1.410 h, from figshare 30311629)
 
-The original upstream files that the BIDS conversion was made from (7 x .mat) are not part of this release; only the converted BIDS data are. The exact upstream source is cited in SourceDatasets and in the Source section above.
+- `sub-01_task-position_acq-A1lfp`: converted from `A1_Position.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 26.4 min (1582.1 s)
+- `sub-02_task-position_acq-A2lfp_run-01`: converted from `A2_Position_PART1.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 10.8 min (649.4 s)
+- `sub-02_task-position_acq-A2raw_run-01`: converted from `A2_Position_PART1.ns6` (30 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 30000 Hz, 10.8 min (648.0 s)
+- `sub-02_task-position_acq-A2lfp_run-02`: converted from `A2_Position_PART2.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 9.9 min (596.0 s)
+- `sub-02_task-position_acq-A2raw_run-02`: converted from `A2_Position_PART2.ns6` (30 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 30000 Hz, 9.9 min (594.5 s)
+- `sub-02_task-size_acq-A2lfp`: converted from `A2_Size.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 8.4 min (504.6 s)
+- `sub-02_task-size_acq-A2raw`: converted from `A2_Size.ns6` (30 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 30000 Hz, 8.3 min (500.2 s)
+
+### Receptive-field mapping runs (4 recordings, 0.675 h, from figshare 30337921)
+
+The same author's release `doi:10.6084/m9.figshare.30337921.v1` (CC BY 4.0) adds 4 receptive-field (`task-rf`) LFP `.ns2` recordings from arrays A1 and A2 (no `.ns6` broadband files are in that release):
+
+- `sub-01_task-rf_acq-A1lfp_run-01`: converted from `A1_RF_PART1.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 10.2 min (614.5 s)
+- `sub-01_task-rf_acq-A1lfp_run-02`: converted from `A1_RF_PART2.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 10.2 min (613.8 s)
+- `sub-02_task-rf_acq-A2lfp_run-01`: converted from `A2_RF_PART1.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 9.8 min (588.6 s)
+- `sub-02_task-rf_acq-A2lfp_run-02`: converted from `A2_RF_PART2.ns2` (1 kS/s, NSx 2.3), 99 ch (96 SEEG, 3 ADC), 1000 Hz, 10.2 min (613.3 s)
+
+`run-01`/`run-02` correspond to the upstream `PART1`/`PART2` files.
+
+## Localisation
+
+All arrays are in the lateral occipital complex (release title/description). No coordinates are released; `electrodes.tsv` lists the 96 array electrodes per subject with `n/a` coordinates and the array label (`A1` or `A2`) as `group`.
+
+## Known issues
+
+- **`sub-01` and `sub-02` are one physical participant**: The associated article states that the two arrays were "implanted in distinct LO subregions of a single patient" (Vanhoyland, Janssen & Theys 2026, *Sci Rep* 16:13222, `doi:10.1038/s41598-026-43946-2`). The recordings agree: the A1 and A2 `task-rf` recordings were acquired simultaneously (2121 rising edges of analog input 2 coincide within 1.01 ms after fitting a clock offset), and the per-electrode amplitude profile of each `task-rf` recording matches the position and size recordings of its own array (Spearman rho 0.78–0.86) and not those of the other array (rho <= 0.00). The two subject labels are kept as released (`sub-01` = array A1, `sub-02` = array A2); count `sub-01` and `sub-02` as one participant when pooling (documented in `participants.tsv` column `same_participant_as`).
+- **Duplicate receptive-field runs**: The two `task-rf` runs of each array hold one recording session, not two: `sub-01_task-rf_acq-A1lfp_run-02` equals `run-01` sample for sample except 8–84 samples per electrode in the first 3.3 s (`run-01` is 0.7 s longer), and `sub-02_task-rf_acq-A2lfp_run-01` is the same signal as `run-02` from 21.04 s of `run-02` onward (electrode-mean correlation 0.995, every electrode >= 0.994). The receptive-field mapping therefore adds about 10 min of distinct data per array, not 20; use one run per array (e.g., A1 `run-01`, A2 `run-02`) and do not double-count recording time or trials.
+- **No `events.tsv` files**: Upstream `nx3k` task logs are undocumented and were not parsed into `events.tsv`.
+
+## Conversion and files not bundled in this release
+
+- Converted to BIDS iEEG (`DatasetType`: `raw`) from 8 Blackrock `.ns2` (1000 Hz LFP) and 3 Blackrock `.ns6` (30000 Hz broadband) files across `doi:10.6084/m9.figshare.30311629.v1` and `doi:10.6084/m9.figshare.30337921.v1` into lossless BrainVision `INT_16` using `o5c_B_conv_nsx.py` (with empty leading NSx data packets skipped on the four `.ns2` runs from figshare 30311629, and recording dates in headers and `scans.tsv` having the day set to `01`).
+- No `sourcedata/` or `code/` directory is bundled in this release. The original upstream Blackrock `.ns2`/`.ns6` files, auxiliary `.nev` (spike threshold crossings), `.ccf` (Cerebus configuration), `.log` (task logs), `.nex5` (Plexon sorted units), `.mat` (aligned data streams), and `sbin` behaviour folders remain available from the source figshare records cited in `SourceDatasets`, and conversion scripts are not included in this deposit.
+- Automated quality-control summaries are provided under `derivatives/neuralreport/`.
+
+## Citation and contact
+
+Michaël Vanhoyland. "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level". https://doi.org/10.6084/m9.figshare.30311629.v1 and https://doi.org/10.6084/m9.figshare.30337921.v1 (receptive-field subset). This deposit is a BIDS conversion of those two releases.
+
+## Licence and ethics status
+
+- Licence recorded for this deposit: CC-BY-4.0 (matching the CC-BY-4.0 licence stated by Figshare 30311629 v1 and 30337921 v1).
+- Ethics approvals recorded in `dataset_description.json`: Collected under the source study's approval; the figshare record does not state the committee (see the article associated with the record).
