@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracortical recordings from two Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The dataset includes receptive field mapping, position invariance, and size invariance tasks, supporting analysis of position- and size-tolerant object representations at the single-neuron level. Data are provided as BIDS iEEG with lossless BrainVision conversions of Blackrock LFP (1 kHz) and broadband (30 kHz) recordings.",
-  "methods_description": "Two 96-channel Utah arrays recorded in the lateral occipital complex during receptive field mapping, position invariance, and size invariance tasks. Blackrock NSx files (.ns2 LFP at 1000 Hz and .ns6 broadband at 30000 Hz) were repackaged losslessly into BrainVision INT_16 format, with 96 array electrodes and 3 analog input channels per recording.",
+  "description": "Intracortical recordings from two 96-channel Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The BIDS subject labels sub-01 (array A1) and sub-02 (array A2) therefore represent one physical participant. The dataset includes receptive field mapping, position invariance, and size invariance tasks, supporting study of single-neuron invariance to position and size transformations. Data are provided as BIDS iEEG, with LFP at 1 kHz and broadband signals at 30 kHz converted losslessly from Blackrock NSx files.",
+  "methods_description": "Two Utah microelectrode arrays (A1 and A2; 96 electrodes each) were implanted in the lateral occipital complex. Blackrock NSx recordings (.ns2 LFP at 1000 Hz and .ns6 broadband at 30000 Hz) were repackaged losslessly into BrainVision INT_16 format. Three analog input channels were recorded alongside the electrodes. Tasks were receptive field mapping, position invariance, and size invariance.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -82,5 +82,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "869598f4f0cd6dc0b7930cd3bec73cd995e14f9a2dae021128eaa66405dcef20"
+  "source_hash": "2127f52a2bac0f0e294654615316f8034153e894275e56dc775b111b3ad766b5"
 }
