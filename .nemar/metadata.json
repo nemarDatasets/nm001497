@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracortical recordings from two Utah microelectrode arrays implanted in the human lateral occipital complex (LOC), collected to examine whether single neurons are invariant to stimulus position and size. The BIDS iEEG dataset includes receptive field mapping, position invariance and size invariance tasks, with 1 kS/s LFP and 30 kS/s broadband streams losslessly repackaged as BrainVision files. Spike events, sorted units, task logs and aligned data streams are provided in sourcedata.",
-  "methods_description": "Blackrock Cerebus NSx recordings (30 kHz broadband .ns6 and 1 kHz LFP .ns2) from 96-electrode Utah arrays in the lateral occipital complex were converted losslessly to BrainVision INT_16 format. Spike-event (NEV), configuration (CCF), log, Plexon nex5 sorted-unit and MAT aligned-data files are retained in sourcedata, with recording days set to 01 for privacy.",
+  "description": "Intracortical recordings from two Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The dataset includes receptive field mapping, position invariance, and size invariance tasks, supporting analysis of position- and size-tolerant object representations at the single-neuron level. Data are provided as BIDS iEEG with lossless BrainVision conversions of Blackrock LFP (1 kHz) and broadband (30 kHz) recordings.",
+  "methods_description": "Two 96-channel Utah arrays recorded in the lateral occipital complex during receptive field mapping, position invariance, and size invariance tasks. Blackrock NSx files (.ns2 LFP at 1000 Hz and .ns6 broadband at 30000 Hz) were repackaged losslessly into BrainVision INT_16 format, with 96 array electrodes and 3 analog input channels per recording.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -79,7 +79,8 @@
     ".md",
     ".tsv",
     ".vhdr",
-    ".vmrk"
+    ".vmrk",
+    ".yml"
   ],
-  "source_hash": "8170b833b54620561dcb785a42c6ef1b65e9531d53ad1becd258959b671ea3b7"
+  "source_hash": "869598f4f0cd6dc0b7930cd3bec73cd995e14f9a2dae021128eaa66405dcef20"
 }
