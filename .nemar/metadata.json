@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracortical recordings from two 96-channel Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The BIDS subject labels sub-01 (array A1) and sub-02 (array A2) therefore represent one physical participant. The dataset includes receptive field mapping, position invariance, and size invariance tasks, supporting study of single-neuron invariance to position and size transformations. Data are provided as BIDS iEEG, with LFP at 1 kHz and broadband signals at 30 kHz converted losslessly from Blackrock NSx files.",
-  "methods_description": "Two Utah microelectrode arrays (A1 and A2; 96 electrodes each) were implanted in the lateral occipital complex. Blackrock NSx recordings (.ns2 LFP at 1000 Hz and .ns6 broadband at 30000 Hz) were repackaged losslessly into BrainVision INT_16 format. Three analog input channels were recorded alongside the electrodes. Tasks were receptive field mapping, position invariance, and size invariance.",
+  "description": "Intracortical recordings from two Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The dataset includes receptive field mapping, position invariance, and size invariance tasks, with 1 kHz LFP and 30 kHz broadband signals. It supports analysis of position and size invariance at the single-neuron level. The data are a BIDS iEEG conversion of two figshare releases.",
+  "methods_description": "Blackrock NSx files (8 .ns2 LFP at 1000 Hz and 3 .ns6 broadband at 30000 Hz) were losslessly repackaged into BrainVision INT_16 format. Each recording has 99 channels (96 Utah-array electrodes and 3 analog inputs). Tasks covered receptive field mapping, position invariance, and size invariance.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,7 +13,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recording"
+      "term": "iEEG"
     },
     {
       "term": "Utah array"
@@ -32,9 +32,6 @@
     },
     {
       "term": "receptive field mapping"
-    },
-    {
-      "term": "iEEG"
     }
   ],
   "related_identifiers": [
@@ -82,5 +79,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "2127f52a2bac0f0e294654615316f8034153e894275e56dc775b111b3ad766b5"
+  "source_hash": "72f7a41d8ea53b633d400537312b363025be583d55014c77b431586d2865a942"
 }
