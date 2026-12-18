@@ -1,3 +1,2 @@
-participant_id	age	sex	group	arrays	same_participant_as
-sub-01	n/a	n/a	epilepsy	array A1	sub-02
-sub-02	n/a	n/a	epilepsy	array A2 (recorded February 2022)	sub-01
+participant_id	age	sex	group	arrays
+sub-01	n/a	n/a	epilepsy	array A1 and array A2 (recorded February 2022)

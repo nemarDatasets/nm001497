@@ -1,3 +1,6 @@
+1.0.3 2026-12-18
+  - Merged sub-02 (array A2) into sub-01 using acq-A2lfp labels so the dataset has 1 BIDS subject and 1 participants.tsv row.
+
 1.0.2 2026-12-16
   - Proactive QC metadata & LICENSE/README hygiene.
 
