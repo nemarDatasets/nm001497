@@ -64,4 +64,8 @@ Michaël Vanhoyland. "Data from Human lateral occipital complex is invariant for
 - Ethics approvals recorded in `dataset_description.json`: Collected under the source study's approval; the figshare record does not state the committee (see the article associated with the record).
 
 
-Verified file counts from repository: 1 participants, 0 recordings.
+Verified file counts from repository: 1 participants, 11 BrainVision recordings.
+
+## Current BIDS Layout
+
+This release contains 1 BIDS subject folder (`sub-01`) and 11 BrainVision recordings, with the two arrays distinguished by `acq-A1lfp`, `acq-A2lfp`, and `acq-A2raw` acquisition labels.

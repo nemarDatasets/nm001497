@@ -1,7 +1,7 @@
 {
   "Name": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
   "BIDSVersion": "1.10.0",
-  "Version": "1.0.3",
+  "Version": "1.0.4",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
   "Authors": [

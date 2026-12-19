@@ -1,2 +1,5 @@
+1.0.4 2026-12-19
+  - Updated README to describe 1 BIDS subject folder (sub-01), acq-* array labels, and 11 BrainVision recordings.
+
 1.0.3 2026-12-19
   - Updated README and metadata to address reviewer feedback.
