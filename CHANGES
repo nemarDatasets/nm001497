@@ -1,11 +1,2 @@
-1.0.3 2026-12-18
-  - Merged sub-02 (array A2) into sub-01 using acq-A2lfp labels so the dataset has 1 BIDS subject and 1 participants.tsv row.
-
-1.0.2 2026-12-16
-  - Proactive QC metadata & LICENSE/README hygiene.
-
-1.0.1 2026-12-16
-  - Updated README and dataset_description.json to match the exact dataset contents (2 subject labels representing 1 patient across 2 arrays, 11 BrainVision iEEG recordings totaling 2.09 h: 8 LFP at 1000 Hz and 3 broadband at 30000 Hz, 99 channels each: 96 SEEG + 3 ADC, no sessions, and explicitly noting that upstream source files and conversion scripts are not bundled in this release).
-
-1.0.0 2026-12-15
-  - Clean-history BIDS release with scrubbed recording headers, regular-Git NeuralReport QC, and verified SourceDatasets/EthicsApprovals.
+1.0.3 2026-12-19
+  - Updated README and metadata to address reviewer feedback.
