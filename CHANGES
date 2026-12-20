@@ -1,2 +1,5 @@
+1.0.5	2026-12-20
+	- Remove superseded README, rewrite README.md for sub-01 (11 recordings across acq-A1lfp/A2lfp/A2raw), and fix BrainVision DataFile/MarkerFile references.
+
 1.0.4 2026-12-20
   - Updated README.md to describe sub-01 only, removed derivatives/neuralreport, fixed BrainVision .vhdr/.vmrk DataFile/MarkerFile references, and generalized participants.tsv.

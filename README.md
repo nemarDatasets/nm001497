@@ -1,8 +1,7 @@
 # Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level
 
-This BIDS dataset is a single-subject (`sub-01`) iEEG release containing **11 BrainVision recordings** (`sub-01/ieeg/`).
-
 ## Overview
-- **Participants:** 1 (`sub-01`, listed in `participants.tsv`)
-- **Recordings:** 11 BrainVision iEEG recordings under `sub-01/ieeg/`
-- **Ethics:** See `EthicsApprovals` in `dataset_description.json`.
+Intracranial human recording dataset for one participant () recorded with two Utah microelectrode arrays (, , ), comprising 11 BrainVision recordings (8 LFP recordings at 1000 Hz and 3 broadband recordings at 30000 Hz).
+
+## Source & Known Issues
+Converted to BIDS format from the upstream source dataset. Note that  is generalized for , and BrainVision / header references have been aligned to each companion file basename.
