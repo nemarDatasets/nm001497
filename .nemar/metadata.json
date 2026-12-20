@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "A single-participant intracranial EEG dataset recorded with Utah arrays in the human lateral occipital complex. It contains 11 recordings, 8 LFP recordings at 1000 Hz and 3 broadband recordings at 30000 Hz, converted from Blackrock NSx files to BrainVision format. The data support investigation of position and size invariance of single neurons, including receptive field mapping.",
-  "methods_description": "Intracortical recordings were acquired with Utah arrays on a Blackrock system. 8 .ns2 LFP files (1000 Hz) and 3 .ns6 broadband files (30000 Hz) were losslessly repackaged into BrainVision INT_16 format and organized according to BIDS iEEG.",
+  "description": "Intracortical recordings from a single human participant implanted with two Utah microelectrode arrays targeting the lateral occipital complex. The dataset includes 11 BrainVision recordings, 8 local field potential recordings sampled at 1000 Hz and 3 broadband recordings sampled at 30000 Hz. It supports analyses of position and size invariance and receptive field mapping at the single-neuron level.",
+  "methods_description": "Blackrock NSx files (8 .ns2 LFP recordings at 1000 Hz and 3 .ns6 broadband recordings at 30000 Hz) were losslessly repackaged into BrainVision INT_16 format and organized according to BIDS.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,13 +13,13 @@
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
-    },
-    {
-      "term": "lateral occipital complex"
+      "term": "intracortical recording"
     },
     {
       "term": "Utah array"
+    },
+    {
+      "term": "lateral occipital complex"
     },
     {
       "term": "single neurons"
@@ -73,5 +73,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "066b7ca16275de24028b087c03fb5d5a78894a91dec079fdbc712e431639e421"
+  "source_hash": "dac746abaa02e080e4d23b31f9888213b26a7ac9bd317f85fe1f8e8d6af780e9"
 }
