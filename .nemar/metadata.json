@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracortical recordings from two 96-channel Utah microelectrode arrays (A1 and A2) implanted in distinct subregions of the human lateral occipital complex (LOC) of a single patient. The dataset includes receptive field mapping, position invariance and size invariance tasks, supporting analysis of single-neuron invariance to stimulus position and size. Data are provided in BIDS iEEG format as lossless BrainVision conversions of Blackrock LFP (1 kHz) and broadband (30 kHz) recordings.",
-  "methods_description": "Two Utah microelectrode arrays were implanted in the human lateral occipital complex. Signals were recorded with a Blackrock system as LFP (.ns2, 1000 Hz) and broadband (.ns6, 30000 Hz) streams with 96 electrodes and 3 analog input channels per array. Files were losslessly repackaged into BrainVision INT_16 format for BIDS.",
+  "description": "A single-participant intracranial EEG dataset recorded with Utah arrays in the human lateral occipital complex. It contains 11 recordings, 8 LFP recordings at 1000 Hz and 3 broadband recordings at 30000 Hz, converted from Blackrock NSx files to BrainVision format. The data support investigation of position and size invariance of single neurons, including receptive field mapping.",
+  "methods_description": "Intracortical recordings were acquired with Utah arrays on a Blackrock system. 8 .ns2 LFP files (1000 Hz) and 3 .ns6 broadband files (30000 Hz) were losslessly repackaged into BrainVision INT_16 format and organized according to BIDS iEEG.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,10 +13,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recording"
-    },
-    {
-      "term": "iEEG"
+      "term": "intracranial EEG"
     },
     {
       "term": "lateral occipital complex"
@@ -57,11 +54,6 @@
       "identifier": "https://nemar.org/dataset/nm001497",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
-    },
-    {
-      "identifier": "10.1038/s41598-026-43946-2",
-      "identifier_type": "DOI",
-      "relation_type": "IsDescribedBy"
     }
   ],
   "resource_type_general": "Dataset",
@@ -74,7 +66,6 @@
   ],
   "formats": [
     ".eeg",
-    ".html",
     ".json",
     ".md",
     ".tsv",
@@ -82,5 +73,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "1f8a074394e48e517cd552d34058faa544a4403c061980bd133beff45fe2cc1b"
+  "source_hash": "066b7ca16275de24028b087c03fb5d5a78894a91dec079fdbc712e431639e421"
 }
