@@ -6,7 +6,7 @@
     "Description": "not released"
   },
   "group": {
-    "Description": "neurosurgical (epilepsy) patients implanted with Utah arrays; the release does not state the diagnosis explicitly beyond 'patients'"
+    "Description": "Neurosurgical patient cohort implanted with Utah microelectrode arrays; the upstream Figshare release states only 'patients' without an individual participant clinical diagnosis (associated study: Vanhoyland et al., 2026, doi:10.1038/s41598-026-43946-2)."
   },
   "arrays": {
     "Description": "Utah array label(s) of the release file names assigned to this participant, and how the assignment was made (recording time origins in the NSx headers)"

@@ -1,5 +1,11 @@
-1.0.5	2026-12-20
-	- Remove superseded README, rewrite README.md for sub-01 (11 recordings across acq-A1lfp/A2lfp/A2raw), and fix BrainVision DataFile/MarkerFile references.
+1.0.6	2026-12-22
+	- Fixed all 8 acq-A2* BrainVision .vhdr DataFile and MarkerFile fields from sub-02_* to sub-01_* to match companion .eeg/.vmrk filenames, and cleaned internal conversion comments across all 11 .vhdr files.
+	- Rewrote README.md to fill line 4 blanks (sub-01; arrays A1 and A2; acq-A1lfp, acq-A2lfp, acq-A2raw), document exact counts (1 participant, 11 recordings, 99 channels, 1000.0/30000.0 Hz, 2.0569 h), add Directory layout, and accurately describe source provenance and known issues.
+	- Corrected participants.tsv group from "epilepsy" to "patient" to match participants.json and the Figshare release scope.
+	- Added Ethische Commissie Onderzoek UZ/KU Leuven (study s53126) ethics details and associated article doi:10.1038/s41598-026-43946-2 to dataset_description.json, sanitized GeneratedBy, and wrote full official CC-BY-4.0 text in LICENSE.
 
-1.0.4 2026-12-20
-  - Updated README.md to describe sub-01 only, removed derivatives/neuralreport, fixed BrainVision .vhdr/.vmrk DataFile/MarkerFile references, and generalized participants.tsv.
+1.0.5	2026-12-20
+	- Removed superseded README and updated companion .vmrk headers and documentation; .vhdr DataFile/MarkerFile references for acq-A2* remained unaligned until 1.0.6.
+
+1.0.4	2026-12-20
+	- Consolidated recordings under sub-01, removed derivatives/neuralreport, generalized participants.tsv, and updated .vmrk DataFile references (acq-A2* .vhdr headers remained unaligned until 1.0.6).
