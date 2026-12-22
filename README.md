@@ -8,7 +8,7 @@ Intracranial human recording dataset for one participant (`sub-01`) recorded wit
 - **Recordings:** 11 BrainVision iEEG recordings (`sub-01_task-position_acq-A1lfp`, `sub-01_task-position_acq-A2lfp_run-01`..`run-02`, `sub-01_task-position_acq-A2raw_run-01`..`run-02`, `sub-01_task-rf_acq-A1lfp_run-01`..`run-02`, `sub-01_task-rf_acq-A2lfp_run-01`..`run-02`, `sub-01_task-size_acq-A2lfp`, and `sub-01_task-size_acq-A2raw`)
 - **Channel counts:** 99 channels in every recording (96 `SEEG` microelectrode channels + 3 `ADC` channels)
 - **Sampling rates (Hz):** `1000.0` Hz (8 `acq-A1lfp` and `acq-A2lfp` recordings) and `30000.0` Hz (3 `acq-A2raw` recordings)
-- **Total recording duration:** 2.0569 hours (7404.9528 s across all 11 recordings)
+- **Total recording duration:** 2.0847 hours (7504.9528 s across all 11 recordings)
 
 ## Directory layout
 - `dataset_description.json`, `LICENSE`, `README.md`, `CHANGES`: dataset metadata, official `CC-BY-4.0` license text, documentation, and changelog

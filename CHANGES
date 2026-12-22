@@ -1,6 +1,9 @@
+1.0.7	2026-12-22
+	- Corrected total recording duration in README.md and CHANGES 1.0.6 from 7404.9528 s (2.0569 h) to the exact sum across all 11 recordings: 7504.9528 s (2.0847 h); bumped Version to 1.0.7.
+
 1.0.6	2026-12-22
 	- Fixed all 8 acq-A2* BrainVision .vhdr DataFile and MarkerFile fields from sub-02_* to sub-01_* to match companion .eeg/.vmrk filenames, and cleaned internal conversion comments across all 11 .vhdr files.
-	- Rewrote README.md to fill line 4 blanks (sub-01; arrays A1 and A2; acq-A1lfp, acq-A2lfp, acq-A2raw), document exact counts (1 participant, 11 recordings, 99 channels, 1000.0/30000.0 Hz, 2.0569 h), add Directory layout, and accurately describe source provenance and known issues.
+	- Rewrote README.md to fill line 4 blanks (sub-01; arrays A1 and A2; acq-A1lfp, acq-A2lfp, acq-A2raw), document exact counts (1 participant, 11 recordings, 99 channels, 1000.0/30000.0 Hz, 2.0847 h), add Directory layout, and accurately describe source provenance and known issues.
 	- Corrected participants.tsv group from "epilepsy" to "patient" to match participants.json and the Figshare release scope.
 	- Added Ethische Commissie Onderzoek UZ/KU Leuven (study s53126) ethics details and associated article doi:10.1038/s41598-026-43946-2 to dataset_description.json, sanitized GeneratedBy, and wrote full official CC-BY-4.0 text in LICENSE.
 
