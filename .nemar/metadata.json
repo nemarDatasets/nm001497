@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracranial recordings from one epilepsy patient implanted with two Utah microelectrode arrays targeting the human lateral occipital complex. The dataset contains 11 BrainVision iEEG recordings (local field potentials at 1000 Hz and broadband signals at 30000 Hz) from position, size, and receptive-field mapping tasks. It supports analysis of position and size invariance of object responses at the single-neuron level.",
-  "methods_description": "Semi-chronic microelectrode recordings with two 96-channel Utah arrays were acquired in a patient undergoing invasive epilepsy monitoring. The original Blackrock NSx files (.ns2 LFP at 1000 Hz, .ns6 broadband at 30000 Hz) were losslessly converted to BrainVision INT_16 format and organized in BIDS. Each recording has 96 microelectrode channels and 3 ADC channels.",
+  "description": "Intracranial recordings from one epilepsy patient implanted with two Utah microelectrode arrays targeting the human lateral occipital complex. The dataset contains 11 BrainVision iEEG recordings: LFP at 1000 Hz and broadband at 30000 Hz. They were acquired during position, size, and receptive-field mapping tasks and support analysis of position and size invariance at the single-neuron level. Data were converted losslessly from Blackrock NSx files into BIDS.",
+  "methods_description": "Semi-chronic microelectrode recordings were made with two Utah arrays (96 channels each) in a patient undergoing invasive epilepsy monitoring. Blackrock .ns2 (1000 Hz LFP) and .ns6 (30000 Hz broadband) files were losslessly converted to BrainVision INT_16 format for BIDS.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,7 +13,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recording"
+      "term": "intracranial recording"
     },
     {
       "term": "Utah array"
@@ -32,6 +32,11 @@
     },
     {
       "term": "receptive field mapping"
+    },
+    {
+      "term": "Electrocorticography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000069280"
     }
   ],
   "related_identifiers": [
@@ -78,5 +83,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "4443a46fc8c0f4e9edb109c374fce0fea2adf275252c3b5aedb1f96ee633c1df"
+  "source_hash": "42ba54b2962ed2765928fbd336f2d2603bf29417b796b1122678da7c4f281731"
 }
