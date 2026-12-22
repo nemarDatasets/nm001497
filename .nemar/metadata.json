@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracortical recordings from a single human participant implanted with two Utah microelectrode arrays targeting the lateral occipital complex. The dataset includes 11 BrainVision recordings, 8 local field potential recordings sampled at 1000 Hz and 3 broadband recordings sampled at 30000 Hz. It supports analyses of position and size invariance and receptive field mapping at the single-neuron level.",
-  "methods_description": "Blackrock NSx files (8 .ns2 LFP recordings at 1000 Hz and 3 .ns6 broadband recordings at 30000 Hz) were losslessly repackaged into BrainVision INT_16 format and organized according to BIDS.",
+  "description": "Intracranial recordings from one epilepsy patient implanted with two Utah microelectrode arrays targeting the human lateral occipital complex. The dataset contains 11 BrainVision iEEG recordings (local field potentials at 1000 Hz and broadband signals at 30000 Hz) from position, size, and receptive-field mapping tasks. It supports analysis of position and size invariance of object responses at the single-neuron level.",
+  "methods_description": "Semi-chronic microelectrode recordings with two 96-channel Utah arrays were acquired in a patient undergoing invasive epilepsy monitoring. The original Blackrock NSx files (.ns2 LFP at 1000 Hz, .ns6 broadband at 30000 Hz) were losslessly converted to BrainVision INT_16 format and organized in BIDS. Each recording has 96 microelectrode channels and 3 ADC channels.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -54,6 +54,11 @@
       "identifier": "https://nemar.org/dataset/nm001497",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.1038/s41598-026-43946-2",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
     }
   ],
   "resource_type_general": "Dataset",
@@ -73,5 +78,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "dac746abaa02e080e4d23b31f9888213b26a7ac9bd317f85fe1f8e8d6af780e9"
+  "source_hash": "4443a46fc8c0f4e9edb109c374fce0fea2adf275252c3b5aedb1f96ee633c1df"
 }
