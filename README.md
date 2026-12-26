@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm001497-blue)](https://doi.org/10.82901/nemar.nm001497)
+
 # Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level
 
 ## Overview
