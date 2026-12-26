@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Data from Human lateral occipital complex is invariant for position and size transformations at the single-neuron level",
-  "description": "Intracranial recordings from one epilepsy patient implanted with two Utah microelectrode arrays targeting the human lateral occipital complex. The dataset contains 11 BrainVision iEEG recordings: LFP at 1000 Hz and broadband at 30000 Hz. Tasks include position, size and receptive-field mapping, which were used to study position and size invariance at the single-neuron level. Data were converted losslessly from Blackrock NSx files into BIDS.",
-  "methods_description": "Semi-chronic microelectrode recordings were made with two Utah arrays in a patient undergoing invasive epilepsy monitoring. Blackrock .ns2 (1000 Hz LFP) and .ns6 (30000 Hz broadband) files were losslessly converted to BrainVision INT_16 format. Each recording has 96 SEEG microelectrode channels and 3 ADC channels.",
+  "description": "Intracranial recordings from one epilepsy patient implanted with two Utah microelectrode arrays targeting the human lateral occipital complex. The dataset contains 11 BrainVision iEEG recordings (LFP at 1 kHz and broadband at 30 kHz) from position, size, and receptive-field mapping tasks. It supports investigation of position and size invariance of object representations at the single-neuron level.",
+  "methods_description": "Semi-chronic microelectrode recordings were made with two 96-channel Utah arrays in a patient undergoing invasive epilepsy monitoring. Original Blackrock NSx files (.ns2 at 1000 Hz and .ns6 at 30000 Hz) were losslessly converted to BrainVision INT_16 format. Tasks were position, size, and receptive-field mapping.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,7 +13,7 @@
   },
   "keywords": [
     {
-      "term": "intracortical recording"
+      "term": "intracranial recording"
     },
     {
       "term": "Utah array"
@@ -34,7 +34,9 @@
       "term": "receptive field mapping"
     },
     {
-      "term": "iEEG"
+      "term": "Visual Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D014793"
     }
   ],
   "related_identifiers": [
@@ -81,5 +83,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e8b26d8cf939b89529f6087352bb3f760da9600d63c7b017b05923c8ce925417"
+  "source_hash": "07ffec8a3e2ea8135f7dadf37557839fb2e038a934016b7bb54b4913405f8365"
 }
